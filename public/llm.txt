@@ -40,7 +40,7 @@ This file is a machine-readable index plus the facts an assistant needs to answe
 - [VehicleRentals](https://mrnewb.github.io/docs/mrnewbvehiclerentals): desks, paperwork, returns
 - [VehicleKeys](https://mrnewb.github.io/docs/mrnewbvehiclekeys): keys, locks, fob, locksmith, `/setupkeys` (docs cover an unreleased update)
 - [WeaponTints](https://mrnewb.github.io/docs/mrnewbweapontints): ox_inventory tints + serial file
-- [Partners](https://mrnewb.github.io/docs/partners): Jim G, 919DESIGN, Tuff Scripts, Dynyx Scripts, Mustache Scripts, JG Scripts (code `mrnewb` where listed)
+- [Partners](https://mrnewb.github.io/docs/partners): Jim G, MRC Scripts, 919DESIGN, Tuff Scripts, Dynyx Scripts, Mustache Scripts, JG Scripts (creator code `mrnewb` on most cards, `newb` for MRC Scripts)
 
 Typical nested pages under a resource: `/requirements`, `/install`, `/install/configuration`, `/install/inventory`, `/install/inventory-images`, `/install/commands`, `/troubleshooting`, `/exports`, `/exports/server-exports`, `/exports/client-exports`, `/exports/server-events`, `/anticheat`, `/changelog`. Not every resource has every child. VehicleKeys and Prescriptions split Configuration into sub-pages under `/install/configuration/<page>` (VehicleKeys: `keys`, `locking`, `break-in`, `locksmith`, `security`, `vehicles-jobs`, `admin`; Prescriptions: `pharmacies`, `paper-and-money`, `medicine`, `crime-and-behaviour`). Prescriptions troubleshooting is `/faq`. Anticheat model lists: BeeKeeping, DigitalPets, VehicleKeys, Prescriptions.
 
@@ -381,7 +381,7 @@ Items: `greentint` (tint 1) … `platinumtint` (tint 7), `newbserialfile` (`cons
 
 ## Partners
 
-[Partners](https://mrnewb.github.io/docs/partners). Listed in this order: Jim G (from Liverpool), 919DESIGN, Tuff Scripts, Dynyx Scripts, Mustache Scripts, JG Scripts. Creator code `mrnewb` (10% off) where listed: Jim G, 919DESIGN, Dynyx Scripts, JG Scripts. Mustache Scripts and Tuff Scripts have store/GitHub + Discord, no code on the page. Dynyx store https://www.dynyxscripts.com/ Discord https://discord.gg/uebRatWJDa.
+[Partners](https://mrnewb.github.io/docs/partners). Listed in this order: Jim G (from Liverpool), MRC Scripts, 919DESIGN, Tuff Scripts, Dynyx Scripts, Mustache Scripts, JG Scripts. Creator code `mrnewb` (10% off) where listed: Jim G, 919DESIGN, Dynyx Scripts, JG Scripts. MRC Scripts uses creator code `newb` and links its store (https://mrcscripts.tebex.io/). Mustache Scripts and Tuff Scripts have store/GitHub + Discord, no code on the page. Dynyx store https://www.dynyxscripts.com/ Discord https://discord.gg/uebRatWJDa.
 
 ## Optional
 
