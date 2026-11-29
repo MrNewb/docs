@@ -1296,3 +1296,29 @@ td:has(> .item-thumb) {
 .changelog-notes a {
   word-break: break-all;
 }
+
+/* taco mascot: one per page, bottom right, never in the way of clicks */
+.page-mascot {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: 104px;
+  height: auto;
+  z-index: 20;
+  pointer-events: none;
+  user-select: none;
+}
+
+@media (max-width: 767px) {
+  .page-mascot {
+    width: 68px;
+    right: 0.5rem;
+    bottom: 0.5rem;
+  }
+}
+
+@media print {
+  .page-mascot {
+    display: none;
+  }
+}

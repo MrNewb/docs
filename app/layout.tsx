@@ -1,6 +1,7 @@
 import '@fontsource-variable/inter'
 import type { ReactNode } from 'react'
 import { FallingTaco } from '@/components/FallingTaco'
+import { Mascot } from '@/components/Mascot'
 import { Provider } from '@/components/provider'
 import { YouTubeBridge } from '@/components/YouTubeBridge'
 import './global.css'
@@ -14,6 +15,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <YouTubeBridge />
         <FallingTaco />
+        <Mascot />
         <Provider>{children}</Provider>
       </body>
     </html>
