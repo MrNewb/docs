@@ -4,37 +4,12 @@ import type { Item, Node } from 'fumadocs-core/page-tree'
 import { notFound } from 'next/navigation'
 import { getMDXComponents } from '@/components/mdx'
 import { Callout } from '@/components/nextra-compat'
+import { resources } from '@/lib/resources'
 import type { Metadata } from 'next'
 
 const brand = 'MrNewb Scripts'
 const homeTitle = 'MrNewb Scripts | FiveM docs for vehicle keys and server scripts (ESX, QBCore, Qbox)'
 const siteOrigin = 'https://mrnewb.github.io'
-const resources: Record<string, string> = {
-  newb_bridge: 'Newb_Bridge',
-  mrnewbbeekeeping: 'BeeKeeping',
-  mrnewbcityhall: 'CityHall',
-  mrnewbcustomplates: 'CustomPlates',
-  mrnewbdigitalpets: 'DigitalPets',
-  mrnewbprescriptions: 'Prescriptions',
-  mrnewbgiftbox: 'GiftBox',
-  mrnewbloottables: 'LootTables',
-  mrnewbnamechanger: 'NameChanger',
-  mrnewborganics: 'Organics',
-  mrnewbpawn: 'Pawn',
-  mrnewbphonetracker: 'PhoneTracker',
-  mrnewbplatecarriers: 'PlateCarriers',
-  mrnewbradiointrusion: 'RadioIntrusion',
-  mrnewbrecycling: 'Recycling',
-  mrnewbspookyseason: 'SpookySeason',
-  mrnewbvehiclerentals: 'VehicleRentals',
-  mrnewbvehiclekeys: 'VehicleKeys',
-  mrnewbweapontints: 'WeaponTints',
-  mrnewbyoga: 'Yoga',
-  partners: 'Partners',
-  tacolink: 'TacoLink',
-  'getting-started': 'Getting started',
-}
-
 const inDev = new Set(['mrnewbprescriptions', 'mrnewbvehiclekeys', 'mrnewbrecycling'])
 
 function listPages(nodes: Node[], pages: Item[] = []) {

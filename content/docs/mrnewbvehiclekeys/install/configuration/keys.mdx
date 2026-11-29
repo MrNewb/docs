@@ -32,6 +32,12 @@ The default is **Item**, so the keybind does nothing until you switch to Both or
 
 The default keybind is `.` (PERIOD). F2 belongs to ox_inventory, so it is not used. Clear the keyring key under Keybinds in `/setupkeys` to leave it unbound and keep `/keyring` only. Each key in the keybind list can also be switched off in `/setupkeys`. Players can still rebind it in FiveM settings, and a player's own binding is never overwritten by your default.
 
+## Giving a temporary key
+
+`/givekeys` hands the nearest player a temporary key for the closest car you hold a key for. It works with virtual keys and with item keys. The key is only kept in memory, so it lasts until the server restarts and nothing needs revoking. Only the owner, an admin, a member of a job that shares the car, or someone holding a real key can give one. Someone holding only a temporary key cannot pass it on. You and the other player must be within 10 meters of each other and the car.
+
+The **Give a temporary key** card on the **Keyring** page of `/setupkeys` turns the command on or off. It is on by default.
+
 ## Key fob
 
 **Fob style** has two options:

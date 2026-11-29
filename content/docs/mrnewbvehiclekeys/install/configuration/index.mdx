@@ -53,10 +53,11 @@ A few files stay editable because they hold code. A change there needs a resourc
 
 ## Quick setups
 
-The first screen of the panel offers two ways to start. Each one only changes how keys are stored, and you see every change before you save.
+The first screen of the panel offers three ways to start. The first two only change how keys are stored. You see every change before you save.
 
 - **Virtual keys:** keys are a hidden list each player carries, with no items. Simple to run. Locksmiths and key storages need real key items, so they switch off
 - **Item keys:** every key is a real inventory item that can be dropped, given or stolen. Cars unlock and start with the key in your pocket, and locksmiths and key storages work
+- **Coming from qb-vehiclekeys:** virtual keys that play like qb-vehiclekeys. It also locks every street car, parked or driven, lets lockpicks break on a failed pick (50% for a normal one, 20% for an advanced one), makes hotwiring a 30 second wait with a 5 second cooldown that gives you the key, and keeps carjacking on and giving the key. Police alerts for hotwire, lockpick and carjack go to 75%, and the lock key range to 8 m. It turns on the qb-vehiclekeys and qb-garages answers under **Other key scripts**. The panel cannot edit `fxmanifest.lua`, so add the line `provide 'qb-vehiclekeys'` there yourself and restart the resource. Hotwire success odds and the day and night alert split of qb-vehiclekeys have no setting here
 
 Whether the key has to go in the ignition is a separate choice under **Locking and engine**.
 
@@ -69,6 +70,7 @@ Whether the key has to go in the ignition is a separate choice under **Locking a
 | Keyring menu | on | The keyring is a screen that lists and shares keys, on every inventory. See [Keyring UI](/mrnewbvehiclekeys/install/configuration/keys#keyring-ui) |
 | Keyring menu opens with | item | How the keyring screen opens: both, item or command |
 | Keyring sharing | on, 10 m | Owners share a car from the keyring UI and can take it back. A limit of 0 means no limit |
+| Give a temporary key | on | The `/givekeys` command. See [Giving a temporary key](/mrnewbvehiclekeys/install/configuration/keys#giving-a-temporary-key) |
 | Aftermarket locks | on | Owners can change a lock so old keys stop working |
 | Key must be inserted | off | Key has to go in the ignition (I) before the engine starts. Turns off give-key-if-running and hotwire-gives-a-key while it is on, and takes the lock, unlock, start, stop and roof options off the eye menu. Remote start, summon and self-park are off too |
 | Engine key | on, unless a known HUD runs | Starts off when a known HUD is running with its own engine toggle on. See [Starting the engine](/mrnewbvehiclekeys/install/configuration/locking#starting-the-engine) |

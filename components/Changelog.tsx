@@ -51,20 +51,25 @@ export function Changelog({ resource, initial }: { resource: string; initial: Ve
   const sorted = Object.keys(versions).sort(compareVersions)
 
   return (
-    <div>
-      {sorted.map((version, index) => (
-        <section key={version}>
-          <h2 id={`v${version.replace(/\./g, '-')}`}>
-            {version}
-            {index === 0 ? ' (latest in this list)' : ''}
-          </h2>
-          <ul>
-            {versions[version].map((note, i) => (
-              <li key={i}>{linkify(note)}</li>
-            ))}
-          </ul>
-        </section>
-      ))}
+    <div className="not-prose changelog">
+      <p className="changelog-summary">
+        Latest listed version <strong>{sorted[0]}</strong> · {sorted.length} {sorted.length === 1 ? 'release' : 'releases'}
+      </p>
+      <ol className="changelog-list">
+        {sorted.map((version, index) => (
+          <li key={version} id={`v${version.replace(/\./g, '-')}`} className="changelog-entry">
+            <div className="changelog-head">
+              <span className="changelog-version">v{version}</span>
+              {index === 0 && <span className="changelog-latest">Latest</span>}
+            </div>
+            <ul className="changelog-notes">
+              {versions[version].map((note, i) => (
+                <li key={i}>{linkify(note)}</li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }

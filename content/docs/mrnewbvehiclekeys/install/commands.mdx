@@ -12,7 +12,7 @@ icon: "IconTerminal2"
 | `/anchor` | Drops or raises the anchor on a nearby boat, jetski, or sub. Within 8 meters, slower than 10 mph. Works from the shore |
 | `/newb_proximitylocks` | Turns your own walk-up auto lock on or off. Same toggle as the fob |
 | `/keyring` | Opens the keyring UI. Only when the **Keyring menu** is on and its open setting allows the command. See [Keyring UI](/mrnewbvehiclekeys/install/configuration/keys#keyring-ui) |
-| `/givekeys` | Only when keys are virtual. Shares the closest car you have a key for with the nearest player. You need to be within 10 meters of that car. Five second cooldown |
+| `/givekeys` | With virtual or item keys. Gives the nearest player a temporary key for the closest car you have a key for. It lasts until the server restarts and cannot be passed on by the person who receives it. You and the other player need to be within 10 meters of each other and the car. Five second cooldown. It can be turned off under **Give a temporary key** on the **Keyring** page of `/setupkeys` |
 | `/throwkeys` | Tosses a key on the ground. Not registered on ox_inventory — use the Throw Keys button on the item, or the keyring UI on virtual keys. On other inventories, sit in the car first |
 | `/movekeys` | Lets you drag the key fob screen anywhere you like and make it bigger or smaller, then save it. Only when the fob screen is on in `/setupkeys`. The position and size are kept on your own computer (client KVP), so it follows you between sessions but not between machines. **Reset** puts it back. See [Moving the key fob](#moving-the-key-fob) |
 | `/enginepin` | In the driver seat of a car with a keypad immobiliser. Opens the PIN pad to change its PIN. You need the current one, unless the car was just sold and has none |
