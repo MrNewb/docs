@@ -21,6 +21,5 @@ export const resources: Record<string, string> = {
   mrnewbweapontints: 'WeaponTints',
   mrnewbyoga: 'Yoga',
   partners: 'Partners',
-  tacolink: 'TacoLink',
   'getting-started': 'Getting started',
 }

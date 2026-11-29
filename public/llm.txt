@@ -15,7 +15,8 @@ This file is a machine-readable index plus the facts an assistant needs to answe
 - Do **not** invent `Resource:Server:` net events or `Resource:Callback:` names. Those are internal. Public integration is exports, `resource/open/` hooks, and the events listed here.
 - Documented hook events: `Newb_Bridge:*` lifecycle / task-group / utility events, and `MrNewbNameChanger:Server:NameChanged` (`AddEventHandler` only).
 - Folder name must match the `ensure` / `exports.` name. Docs slugs are lowercase without underscores except Newb_Bridge (`/newb_bridge`). Spooky folder is `MrNewbsSpookySeason` (extra `s`); docs slug is `/mrnewbspookyseason`.
-- TacoLink was renamed to Newb_Bridge. Same `bridge.*` API.
+- Every script that has docs also has a **Changelog** page (`/changelog`), built from the MrNewb/patchnotes repo. It can lag the version in a script's manifest, so do not treat its newest entry as the latest release.
+- The sidebar groups the free scripts under a collapsed "Free scripts" folder. That is only the sidebar: every URL stays `/<resource-slug>`.
 - Do not invent paid/free status, download counts, or Gitbook URLs. Retired Gitbook is not canonical. GitHub Pages host is `mrnewb.github.io`, **not** `mrnewbscripts.github.io`.
 
 ## Site map
@@ -26,7 +27,7 @@ This file is a machine-readable index plus the facts an assistant needs to answe
 - [CityHall](https://mrnewb.github.io/docs/mrnewbcityhall): ID desk, walk-up jobs, applications
 - [CustomPlates](https://mrnewb.github.io/docs/mrnewbcustomplates): usable plate overlay
 - [DigitalPets](https://mrnewb.github.io/docs/mrnewbdigitalpets): pocket pet handheld
-- [Prescriptions](https://mrnewb.github.io/docs/mrnewbprescriptions): prescription system
+- [Prescriptions](https://mrnewb.github.io/docs/mrnewbprescriptions): doctor pad, pharmacies, insurance, `/setupprescriptions`
 - [GiftBox](https://mrnewb.github.io/docs/mrnewbgiftbox): configurable unwrap boxes
 - [LootTables](https://mrnewb.github.io/docs/mrnewbloottables): weighted loot + job payouts
 - [NameChanger](https://mrnewb.github.io/docs/mrnewbnamechanger): vouchers, marriage certs, clerk
@@ -34,19 +35,18 @@ This file is a machine-readable index plus the facts an assistant needs to answe
 - [Pawn](https://mrnewb.github.io/docs/mrnewbpawn): pawn shops + foundry smelt
 - [PhoneTracker](https://mrnewb.github.io/docs/mrnewbphonetracker): job-gated phone ping
 - [PlateCarriers](https://mrnewb.github.io/docs/mrnewbplatecarriers): metadata vests / plates / helmets
-- [Recycling](https://mrnewb.github.io/docs/mrnewbrecycling): scrap recyclers, `/recyclingsetup`
+- [Recycling](https://mrnewb.github.io/docs/mrnewbrecycling): scrap recyclers, `/setuprecycling`
 - [SpookySeason](https://mrnewb.github.io/docs/mrnewbspookyseason): Halloween scavenger event
 - [VehicleRentals](https://mrnewb.github.io/docs/mrnewbvehiclerentals): desks, paperwork, returns
-- [VehicleKeys](https://mrnewb.github.io/docs/mrnewbvehiclekeys): keys, locks, fob, locksmith, `/vehiclekeyssetup`
+- [VehicleKeys](https://mrnewb.github.io/docs/mrnewbvehiclekeys): keys, locks, fob, locksmith, `/setupkeys` (docs cover an unreleased update)
 - [WeaponTints](https://mrnewb.github.io/docs/mrnewbweapontints): ox_inventory tints + serial file
-- [Partners](https://mrnewb.github.io/docs/partners): JG Scripts, Jim G, Mustache, Tuff, 919DESIGN, Dynyx Scripts (code `mrnewb` where listed)
-- [TacoLink redirect](https://mrnewb.github.io/docs/tacolink): hidden; points at Newb_Bridge install
+- [Partners](https://mrnewb.github.io/docs/partners): Jim G, 919DESIGN, Tuff Scripts, Dynyx Scripts, Mustache Scripts, JG Scripts (code `mrnewb` where listed)
 
-Typical nested pages under a resource: `/install`, `/install/configuration`, `/install/inventory`, `/install/inventory-images`, `/install/commands`, `/exports`, `/exports/server-exports`, `/exports/client-exports`, `/exports/server-events`, `/anticheat`. Not every resource has every child. Anticheat model lists: BeeKeeping, DigitalPets, VehicleKeys, Prescriptions.
+Typical nested pages under a resource: `/requirements`, `/install`, `/install/configuration`, `/install/inventory`, `/install/inventory-images`, `/install/commands`, `/troubleshooting`, `/exports`, `/exports/server-exports`, `/exports/client-exports`, `/exports/server-events`, `/anticheat`, `/changelog`. Not every resource has every child. VehicleKeys and Prescriptions split Configuration into sub-pages under `/install/configuration/<page>` (VehicleKeys: `keys`, `locking`, `break-in`, `locksmith`, `security`, `vehicles-jobs`, `admin`; Prescriptions: `pharmacies`, `paper-and-money`, `medicine`, `crime-and-behaviour`). Prescriptions troubleshooting is `/faq`. Anticheat model lists: BeeKeeping, DigitalPets, VehicleKeys, Prescriptions.
 
 ## Newb_Bridge
 
-Resource folder: `Newb_Bridge`. Do not rename. Required: ox_lib, oxmysql, and the framework / inventory / target you already run. Artifact `/server:6116`+, OneSync.
+Resource folder: `Newb_Bridge`. Do not rename. Required: ox_lib, oxmysql, and the framework / inventory / target you already run. Most scripts that use the bridge ask for OneSync and server artifact 6116 or newer in their own manifests.
 
 - [Landing](https://mrnewb.github.io/docs/newb_bridge)
 - [Installation](https://mrnewb.github.io/docs/newb_bridge/getting-started): start **after** framework / inventory / target; scripts that import the bridge start **after** Newb_Bridge
@@ -78,7 +78,7 @@ ensure Newb_Bridge
 ensure your_script
 ```
 
-Leave providers on `"auto"` unless pinning. `Config.Dispatch` defaults to `"internal"`, not `"auto"`. Modules lazy-load on first `bridge.*` access. Missing providers become a quiet noop table. `bridge.dialogue` and `bridge.task` error if accessed on the server. `bridge.dispatch` and `bridge.bossmenu` are host-only on the client.
+Leave providers on `"auto"` unless pinning. With no notification resource installed the bridge shows its own built-in notifications (`internal`), and you can pin that with `Config.Notifications = "internal"`. `Config.Dispatch` defaults to `"internal"`, not `"auto"`. Modules lazy-load on first `bridge.*` access. Missing providers become a quiet noop table. `bridge.dialogue` and `bridge.task` error if accessed on the server. `bridge.dispatch` and `bridge.bossmenu` are host-only on the client.
 
 LuaLS types: `Newb_Bridge/types/types.lua`. Server notify is `bridge.notifications.notify(src, data)`, not `bridge.framework.notify`. Inventory add/remove: `metadata` before `slot` (differs from community_bridge). Server money: `getMoney` / `addMoney` / `removeMoney`. Client `getAccountBalance` is display-only.
 
@@ -104,7 +104,6 @@ Each module has a landing page plus nested Client and Server pages.
 
 ### exports.Newb_Bridge
 
-- `GetConfig()` — bridge Config table
 - `Dialogue()` — dialogue API (client)
 - `PropPlacer(model, forceGround?, allowedMaterials?, maxDistance?)` — client placement, returns vector4 or nil
 - `CreateZone(options)` — client zone creator, returns ox_lib zone table or nil
@@ -140,17 +139,19 @@ Do not re-register `Newb_Bridge:client:notify` if you already call `bridge.notif
 
 ## BeeKeeping (`MrNewbBeeKeeping`)
 
-Place hives, queens/workers, regional honey, honey separator, shop, wild swarms. Needs Newb_Bridge, ox_lib, oxmysql, inventory. Settings are in the `/hivesetup` panel. An **open** hive does not tick. 18 items. Props in `stream/` (`mrnewb_beekeeping.ytyp`).
+Place hives, queens/workers, regional honey, honey separator, shop, wild swarms. Needs Newb_Bridge, ox_lib, oxmysql, inventory. Settings are in the `/setupbeekeeping` panel. An **open** hive does not tick. 17 items. Props in `stream/` (`mrnewb_beekeeping.ytyp`).
 
 - [Landing](https://mrnewb.github.io/docs/mrnewbbeekeeping)
 - [Install](https://mrnewb.github.io/docs/mrnewbbeekeeping/install)
-- [Commands](https://mrnewb.github.io/docs/mrnewbbeekeeping/install/commands): `/hivesetup [hiveId]`; `/staffdebug` and `/reloadhives` only when Debug is on in the panel
+- [Commands](https://mrnewb.github.io/docs/mrnewbbeekeeping/install/commands): `/setupbeekeeping [hiveId]`; `/staffdebug` and `/reloadhives` only when Debug is on in the panel
 - [Configuration](https://mrnewb.github.io/docs/mrnewbbeekeeping/install/configuration)
 - [Anticheat models](https://mrnewb.github.io/docs/mrnewbbeekeeping/anticheat): standard hives `jim_g_beehive_prop_2` / `_3`, rustic `mrnewb_hive_closed` / `mrnewb_hive_open`, trap, honeycomb, separator crank and motor
 - [Item setup](https://mrnewb.github.io/docs/mrnewbbeekeeping/install/inventory)
 - [Item images](https://mrnewb.github.io/docs/mrnewbbeekeeping/install/inventory-images)
 - [Server exports](https://mrnewb.github.io/docs/mrnewbbeekeeping/exports/server-exports)
 - [Client exports](https://mrnewb.github.io/docs/mrnewbbeekeeping/exports/client-exports): separator prop helpers
+- [Troubleshooting](https://mrnewb.github.io/docs/mrnewbbeekeeping/troubleshooting): console messages, VIP exports, what needs a restart
+- [Changelog](https://mrnewb.github.io/docs/mrnewbbeekeeping/changelog)
 
 Exports: `IsPlayerHiveVip(src)`, `GetPlayerHiveBonusHives(src)`, `GetPlayerHiveLimit(src)` (`-1` = unlimited), `IsPlayerAtHiveLimit(src)`. VIP is false until the player is at the base cap, and never applies when the base cap is `0`.
 
@@ -163,7 +164,7 @@ Walk-up jobs, bank-paid ID replacement (`um-idcard` / `bl_idcard` / `id_card` it
 - [Landing](https://mrnewb.github.io/docs/mrnewbcityhall)
 - [Install](https://mrnewb.github.io/docs/mrnewbcityhall/install)
 
-Config: `configs/cityhall.lua` (`AvailableJobs`, desks, `IdCardPrice` / `IdCardItem`), `configs/applications.lua`. Client always spawns a ped from `model`. No `entityType` field.
+Config: `resource/open/shared/cityhall.lua` (`AvailableJobs`, desks, `IdCardPrice` / `IdCardItem`), `resource/open/shared/applications.lua`, server-only `resource/open/server/webhooks.lua`. Every setting is on the [Configuration page](https://mrnewb.github.io/docs/mrnewbcityhall/configuration). Client always spawns a ped from `model`. No `entityType` field.
 
 ## CustomPlates (`MrNewbCustomPlates`)
 
@@ -174,51 +175,73 @@ Usable `customizableplate`. Overlay NUI (not ox_lib dialog), alphanumeric, max 8
 - [Item setup](https://mrnewb.github.io/docs/mrnewbcustomplates/install/inventory)
 - [Item images](https://mrnewb.github.io/docs/mrnewbcustomplates/install/inventory-images)
 
-Item: `customizableplate`. Optional `EnableOxExclusive` blocks giving the item to another player. If `jg-mechanic` is started, calls `vehiclePlateUpdated(oldPlate, newPlate)` after success.
+Config: `resource/open/shared/config.lua` ([Configuration](https://mrnewb.github.io/docs/mrnewbcustomplates/install/configuration)). Item: `customizableplate`. Optional `EnableOxExclusive` blocks giving the item to another player. If `jg-mechanic` is started, calls `vehiclePlateUpdated(oldPlate, newPlate)` after success.
 
 ## DigitalPets (`MrNewb_DigitalPets`)
 
-Pocket pet. Usable `digital_pet` (metadata). Newb_Bridge, ox_lib, oxmysql (settings table `MrNewb__Settings`). No exports. Setup panel: `/setupdigitalpets`; `/givealldigitalpets` gives one pet of each species. Display mode (Handheld page): `ui` overlay or `dui`, which draws the LCD on the prop's screen with a close-up camera and clickable printed buttons. Handheld while the toy is open is `mrnewb_takosu`. Older `jim_g_digital_pets_1` through `_12` still ship in `stream/` and can still be requested from pet state.
+Pocket pet. Usable `digital_pet` (metadata). Newb_Bridge, ox_lib 3.40.2 or newer, oxmysql (settings table `MrNewb__Settings`). No exports. Setup panel: `/setupdigitalpets`; `/givealldigitalpets` gives one pet of each species. Display mode (Handheld page): `ui` overlay or `dui`, which draws the LCD on the prop's screen with a close-up camera and clickable printed buttons. Handheld while the toy is open is `mrnewb_takosu`. Older `jim_g_digital_pets_1` through `_12` still ship in `stream/` and can still be requested from pet state.
 
 - [Landing](https://mrnewb.github.io/docs/mrnewbdigitalpets)
 - [Install](https://mrnewb.github.io/docs/mrnewbdigitalpets/install)
+- [Configuration](https://mrnewb.github.io/docs/mrnewbdigitalpets/install/configuration)
+- [Make your own pet](https://mrnewb.github.io/docs/mrnewbdigitalpets/make-your-own-pet)
+- [Troubleshooting](https://mrnewb.github.io/docs/mrnewbdigitalpets/troubleshooting)
+- [Changelog](https://mrnewb.github.io/docs/mrnewbdigitalpets/changelog)
 - [Anticheat models](https://mrnewb.github.io/docs/mrnewbdigitalpets/anticheat)
 
 ## VehicleKeys (`MrNewbVehicleKeys`)
 
-Vehicle keys, locks, hotwiring, lockpicking, key fob, locksmith, tracker. Newb_Bridge, ox_lib, oxmysql. Settings are in the `/vehiclekeyssetup` panel. Shipped `provide 'qbx_vehiclekeys'`. Item keys by default.
+Vehicle keys, locks, hotwiring, lockpicking, key fob, locksmith, tracker. Newb_Bridge, ox_lib, oxmysql. Settings are in the `/setupkeys` panel (guided first run, Advanced toggle). The docs cover an unreleased update. ox_lib 3.40.2 or newer. Shipped `provide 'qbx_vehiclekeys'`. Item keys by default.
 
 - [Landing](https://mrnewb.github.io/docs/mrnewbvehiclekeys)
 - [Install](https://mrnewb.github.io/docs/mrnewbvehiclekeys/install)
-- [Commands](https://mrnewb.github.io/docs/mrnewbvehiclekeys/install/commands): `/vehiclekeyssetup`, `/vehiclekeyadmin`, `/admingivekeys`, `/removekeys`, `/listkeys`, `/revokekeys`, `/devmode`. `/car` and `/dv` only when Admin Commands is on
-- [Configuration](https://mrnewb.github.io/docs/mrnewbvehiclekeys/install/configuration)
+- [Commands](https://mrnewb.github.io/docs/mrnewbvehiclekeys/install/commands): `/setupkeys`, `/givekeys`, `/keyring`, `/throwkeys`, `/movekeys` (moves and resizes the on-screen fob), `/enginepin`, `/clearalarm`, `/anchor`, `/clearoldkeys`, `/newb_proximitylocks`, admin `/admingivekeys`, `/listkeys`, `/removekeys`, `/revokekeys`, `/devmode`, debug `/whatsloaded`, `/debugkeys`, `/debuglistkeys`. `/car` and `/dv` only when Admin Commands is on. The same page lists the keys players press
+- [Configuration](https://mrnewb.github.io/docs/mrnewbvehiclekeys/install/configuration): index plus sub-pages [keys](https://mrnewb.github.io/docs/mrnewbvehiclekeys/install/configuration/keys), [locking](https://mrnewb.github.io/docs/mrnewbvehiclekeys/install/configuration/locking), [break-in and minigames](https://mrnewb.github.io/docs/mrnewbvehiclekeys/install/configuration/break-in), [locksmith](https://mrnewb.github.io/docs/mrnewbvehiclekeys/install/configuration/locksmith), [security](https://mrnewb.github.io/docs/mrnewbvehiclekeys/install/configuration/security), [vehicles-jobs](https://mrnewb.github.io/docs/mrnewbvehiclekeys/install/configuration/vehicles-jobs), [admin](https://mrnewb.github.io/docs/mrnewbvehiclekeys/install/configuration/admin). Includes moving settings over from an older version (`import/` folder)
+- [Locksmith job](https://mrnewb.github.io/docs/mrnewbvehiclekeys/install/locksmith-job)
+- [Phone app](https://mrnewb.github.io/docs/mrnewbvehiclekeys/phone): `MrNewbVehicleKeysPhone`, a Keys app for LB Phone
+- [Troubleshooting](https://mrnewb.github.io/docs/mrnewbvehiclekeys/troubleshooting): scripts calling the exports, settings that clash, what needs a restart
+- [Changelog](https://mrnewb.github.io/docs/mrnewbvehiclekeys/changelog)
 - [Item setup](https://mrnewb.github.io/docs/mrnewbvehiclekeys/install/inventory)
 - [Server exports](https://mrnewb.github.io/docs/mrnewbvehiclekeys/exports/server-exports): `GiveKeys`, `GiveKeysByPlate`, `RemoveKeysByPlate`, `HasKeys`, `SetTempKeyForJob`, lock state
 - [Client exports](https://mrnewb.github.io/docs/mrnewbvehiclekeys/exports/client-exports)
 - [Anticheat models](https://mrnewb.github.io/docs/mrnewbvehiclekeys/anticheat): `mrnewb_keylocker_body`, `mrnewb_keylocker_door`, `mrnewb_keylocker_closed`, `mrnewb_keylocker_open_empty`, and the five key models. Archetype `stream/mrnewb_keylocker.ytyp`. Vanilla `p_car_keys_01` is not one of them.
 
-Do not build on `MrNewbVehicleKeys:Client:*` / `:Server:*`. Compatibility events answer qb-vehiclekeys / qbx when that toggle is on.
+Cars can be flagged stolen or under warrant through the `FlagVehicle` export (`GetVehicleFlag` reads it) or the Manage tab; there are no police flag or track commands. Do not build on `MrNewbVehicleKeys:Client:*` / `:Server:*`. Compatibility events answer qb-vehiclekeys / qbx when that toggle is on.
 
 ## Recycling (`MrNewb_Recycling`)
 
-Scrap recyclers. Newb_Bridge, ox_lib, oxmysql. No custom items. `/recyclingsetup` (admin or `group.admin`). Settings are in the panel. Open distance is fixed at 4.0. Murder mode is off by default.
+Scrap recyclers. Newb_Bridge, ox_lib, oxmysql. No custom items. `/setuprecycling` (admin or `group.admin`). Settings are in the panel. Open distance is fixed at 4.0. Murder mode is off by default.
 
 - [Landing](https://mrnewb.github.io/docs/mrnewbrecycling)
 - [Install](https://mrnewb.github.io/docs/mrnewbrecycling/install)
-- [Commands](https://mrnewb.github.io/docs/mrnewbrecycling/install/commands): `/recyclingsetup`, `/staffdebug` (Debug on)
+- [Commands](https://mrnewb.github.io/docs/mrnewbrecycling/install/commands): `/setuprecycling`, `/staffdebug` (Debug on)
 - [Configuration](https://mrnewb.github.io/docs/mrnewbrecycling/install/configuration)
 - [Exports](https://mrnewb.github.io/docs/mrnewbrecycling/exports): client `SetRecyclerRunning(entity, running)`. `GlobalState.recyclingRunning`
+- [Troubleshooting](https://mrnewb.github.io/docs/mrnewbrecycling/troubleshooting)
+- [Changelog](https://mrnewb.github.io/docs/mrnewbrecycling/changelog)
 - [Anticheat models](https://mrnewb.github.io/docs/mrnewbrecycling/anticheat): `mrnewb_recycler`, `mrnewb_recycler_post`, `mrnewb_recycler_rotor_a`, `mrnewb_recycler_rotor_b`. Archetype `stream/mrnewb_recycler.ytyp`.
 
 ## Prescriptions (`MrNewbPrescriptions`)
 
-Prescription system: doctor pad, player and NPC pharmacies, bottling, insurance, forgery, shoplifting and medication overdoses. Set up in game with `/prescriptionssetup`.
+Prescription system: doctor pad, player and NPC pharmacies, bottling, insurance, forgery, shoplifting and medication overdoses. Needs Newb_Bridge, ox_lib 3.40.2 or newer, oxmysql. Set up in game with `/setupprescriptions`. 25 medications ship by default.
 
 - [Landing](https://mrnewb.github.io/docs/mrnewbprescriptions)
+- [Requirements](https://mrnewb.github.io/docs/mrnewbprescriptions/requirements)
+- [Install](https://mrnewb.github.io/docs/mrnewbprescriptions/install)
+- [Commands](https://mrnewb.github.io/docs/mrnewbprescriptions/install/commands): `/setupprescriptions`, `/prescription`, `/staffdebug`, test commands
+- [Configuration](https://mrnewb.github.io/docs/mrnewbprescriptions/install/configuration): index plus [pharmacies](https://mrnewb.github.io/docs/mrnewbprescriptions/install/configuration/pharmacies), [paper and money](https://mrnewb.github.io/docs/mrnewbprescriptions/install/configuration/paper-and-money), [medicine](https://mrnewb.github.io/docs/mrnewbprescriptions/install/configuration/medicine), [crime and behaviour](https://mrnewb.github.io/docs/mrnewbprescriptions/install/configuration/crime-and-behaviour)
+- [Pharmacy job](https://mrnewb.github.io/docs/mrnewbprescriptions/install/pharmacy-job)
+- [Item setup](https://mrnewb.github.io/docs/mrnewbprescriptions/install/inventory) and [item images](https://mrnewb.github.io/docs/mrnewbprescriptions/install/inventory-images)
+- [How it plays](https://mrnewb.github.io/docs/mrnewbprescriptions/guide)
+- [Medications and effects](https://mrnewb.github.io/docs/mrnewbprescriptions/effects)
+- [Ambulance jobs](https://mrnewb.github.io/docs/mrnewbprescriptions/ambulance-jobs): insured bills and overdose clearing
+- [Server exports](https://mrnewb.github.io/docs/mrnewbprescriptions/exports/server-exports), [client exports](https://mrnewb.github.io/docs/mrnewbprescriptions/exports/client-exports), [events](https://mrnewb.github.io/docs/mrnewbprescriptions/exports/events)
+- [Troubleshooting](https://mrnewb.github.io/docs/mrnewbprescriptions/faq)
+- [Changelog](https://mrnewb.github.io/docs/mrnewbprescriptions/changelog)
 
 ## GiftBox (`MrNewbGiftBox`)
 
-Tebex package `6878322`. Keys in `Config.GiftBoxes` are usable items. `always` grants; `weight` entries pool into `lib.selector` (one extra per open). Config is **server-only**. No oxmysql. No commands.
+Tebex package `6878322`. Keys in `Config.GiftBoxes` are usable items. `always` grants; `weight` entries pool into `lib.selector` (one extra per open). Config is **server-only** (`resource/open/server/config.lua`). No oxmysql. No commands.
 
 - [Landing](https://mrnewb.github.io/docs/mrnewbgiftbox)
 - [Install](https://mrnewb.github.io/docs/mrnewbgiftbox/install)
@@ -231,10 +254,14 @@ Shipped keys: `starter_box`, `gang_kit`. Exports: `GiveGiftBox(src, giftBoxName,
 
 ## LootTables (`MrNewbLootTables`)
 
-Other resources call the rolls. Config is **server-only**. Needs ox_lib + Newb_Bridge.
+Other resources call the rolls. Tables and payouts are edited in the `/setuploottables` panel (admin ACE `command.setuploottables`) and saved to the database; `configs/config.lua` only seeds the first start. Needs ox_lib 3.40.2 or newer, oxmysql, Newb_Bridge.
 
 - [Landing](https://mrnewb.github.io/docs/mrnewbloottables)
 - [Install](https://mrnewb.github.io/docs/mrnewbloottables/install)
+- [Configuration](https://mrnewb.github.io/docs/mrnewbloottables/configuration)
+- [Integration](https://mrnewb.github.io/docs/mrnewbloottables/integration): using the rolls from your scripts
+- [Troubleshooting](https://mrnewb.github.io/docs/mrnewbloottables/troubleshooting)
+- [Changelog](https://mrnewb.github.io/docs/mrnewbloottables/changelog)
 - [Exports](https://mrnewb.github.io/docs/mrnewbloottables/exports)
 - [Server](https://mrnewb.github.io/docs/mrnewbloottables/exports/server-exports)
 - [Client](https://mrnewb.github.io/docs/mrnewbloottables/exports/client-exports)
@@ -268,7 +295,7 @@ Fires after voucher, filled certificate, clerk, or `ChangePlayerName`. Local ser
 
 ## Organics (`MrNewbOrganics`)
 
-Picking + farmers market. One config: `configs/config.lua`. Bank payouts. Items must exist for every `rewardItem.item` and market `shopItems` key.
+Picking + farmers market. One config: `resource/open/shared/config.lua`. Bank payouts. Items must exist for every `rewardItem.item` and market `shopItems` key.
 
 - [Landing](https://mrnewb.github.io/docs/mrnewborganics)
 - [Install](https://mrnewb.github.io/docs/mrnewborganics/install)
@@ -286,7 +313,7 @@ Pawn peds + foundry **box zones**. Items are **not** usable. Stock is in-memory 
 - [Item setup](https://mrnewb.github.io/docs/mrnewbpawn/install/inventory)
 - [Item images](https://mrnewb.github.io/docs/mrnewbpawn/install/inventory-images)
 
-No public exports. Config: `PawnShops`, `FoundryLocations` (`Zone` box), `MeltableItems`, `PurchaseStock`, `PurchaseMarkup`. Server distance check for foundry is 10.0.
+No public exports. Config: `resource/open/shared/config.lua` (`PawnShops`, `FoundryLocations` (`Zone` box), `MeltableItems`, `PurchaseStock`, `PurchaseMarkup`). Server distance check for foundry is 10.0.
 
 ## PhoneTracker (`MrNewbPhoneTracker`)
 
@@ -301,20 +328,21 @@ Phone adapters (first started resource wins; `pairs` order is not a priority lis
 
 ## PlateCarriers (`MrNewbPlateCarriers`)
 
-Tebex package `6630425`. Metadata carriers, modular plates, optional helmets, repair stations. Needs a metadata inventory (`setMetadata`). `RequireMetadataInventory` errors on `esx-framework`.
+Tebex package `6630425`. Plate carriers that keep condition, tier and serial number in item metadata, five tiers, repair plates, a plate HUD, a carriers menu and a police serial check. Needs a metadata inventory (`setMetadata`). No oxmysql.
 
 - [Landing](https://mrnewb.github.io/docs/mrnewbplatecarriers)
 - [Install](https://mrnewb.github.io/docs/mrnewbplatecarriers/install)
-- [Commands](https://mrnewb.github.io/docs/mrnewbplatecarriers/install/commands): `/removevest` (default key `O`), `/removehelmet`, `/inspectvest`
+- [Configuration](https://mrnewb.github.io/docs/mrnewbplatecarriers/install/configuration): `resource/open/shared/config.lua`
+- [Commands](https://mrnewb.github.io/docs/mrnewbplatecarriers/install/commands): `/carriers` (menu, default key `F6`), `/removevest` (default key `O`), `/togglevesthud` (default key `U`), `/checkcarrier` (police serial check, no key)
 - [Item setup](https://mrnewb.github.io/docs/mrnewbplatecarriers/install/inventory)
 - [Item images](https://mrnewb.github.io/docs/mrnewbplatecarriers/install/inventory-images)
 - [Exports](https://mrnewb.github.io/docs/mrnewbplatecarriers/exports)
 - [Server](https://mrnewb.github.io/docs/mrnewbplatecarriers/exports/server-exports)
 - [Client](https://mrnewb.github.io/docs/mrnewbplatecarriers/exports/client-exports)
 
-Carriers: `pegasus_carrier`, `merryweather_carrier`, `fib_carrier`, `noose_carrier`, `armstrong_carrier`. Plates: `pegasus_light_repair_plate`, `merryweather_standard_repair_plate`, `fib_tactical_repair_plate`, `noose_heavy_repair_plate`, `armstrong_elite_repair_plate`. Also `tactical_helmet`, `broken_armor_plate`, `armor_repair_material`.
+Ten items. Carriers: `pegasus_carrier`, `merryweather_carrier`, `fib_carrier`, `noose_carrier`, `armstrong_carrier`. Repair plates: `pegasus_light_repair_plate`, `merryweather_standard_repair_plate`, `fib_tactical_repair_plate`, `noose_heavy_repair_plate`, `armstrong_elite_repair_plate`. There are no helmets.
 
-Server: `IsPlayerWearingVest(src)`, `ForceRemovePlayerVest(src)`, `IsPlayerWearingHelmet(src)`, `ForceRemovePlayerHelmet(src)`, `GetPlateArmorState(src)`. Client: same vest/helmet checks (no src), `GetPlateCarrierState()`, `GetPlateArmorState()`, `OpenPlateCarrierMenu()`. State bags `plateCarrier` / `plateHelmet` are read-only snapshots — do not write them from other resources.
+Server exports: `IsPlayerWearingVest(src)`, `ForceRemovePlayerVest(src)`. Client export: `IsPlayerWearingVest()`.
 
 ## SpookySeason (`MrNewbsSpookySeason`)
 
@@ -325,7 +353,7 @@ Keep the folder name with the extra `s`. Halloween hunts, graves, trick-or-treat
 - [Item setup](https://mrnewb.github.io/docs/mrnewbspookyseason/install/inventory)
 - [Item images](https://mrnewb.github.io/docs/mrnewbspookyseason/install/inventory-images)
 
-Client config: shops, decorations, weather/blips. Server `sv_config.lua`: loot pools `pumpkin`, `grave`, `trickOrTreat`, `pumpkin_basket`, `rotten_casket`. Each interaction rolls **one** row. Items: `event_token`, `candy_corn`, `chocolate_bar`, `pumpkin_basket`, `rotten_casket` (plus `id_card` in some loot). Shop prices are event_token costs. Weather hook: `OpenSpookyToggleWeatherSync` in `resource/open/client/weather.lua`.
+Shared `resource/open/shared/config.lua`: shops, decorations, weather/blips. Server-only `resource/open/server/config.lua`: loot pools `pumpkin`, `grave`, `trickOrTreat`, `pumpkin_basket`, `rotten_casket`. Each interaction rolls **one** row. Items: `event_token`, `candy_corn`, `chocolate_bar`, `pumpkin_basket`, `rotten_casket` (plus `id_card` in some loot). Shop prices are event_token costs. Weather hook: `OpenSpookyToggleWeatherSync` in `resource/open/client/weather.lua`.
 
 ## VehicleRentals (`MrNewbVehicleRentals`)
 
@@ -353,8 +381,8 @@ Items: `greentint` (tint 1) … `platinumtint` (tint 7), `newbserialfile` (`cons
 
 ## Partners
 
-[Partners](https://mrnewb.github.io/docs/partners). Creator code `mrnewb` (10% off) where listed: JG Scripts, Jim G, 919DESIGN, Dynyx Scripts. Mustache Scripts and Tuff Scripts have store/GitHub + Discord, no code on the page. Dynyx store https://www.dynyxscripts.com/ Discord https://discord.gg/uebRatWJDa.
+[Partners](https://mrnewb.github.io/docs/partners). Listed in this order: Jim G (from Liverpool), 919DESIGN, Tuff Scripts, Dynyx Scripts, Mustache Scripts, JG Scripts. Creator code `mrnewb` (10% off) where listed: Jim G, 919DESIGN, Dynyx Scripts, JG Scripts. Mustache Scripts and Tuff Scripts have store/GitHub + Discord, no code on the page. Dynyx store https://www.dynyxscripts.com/ Discord https://discord.gg/uebRatWJDa.
 
 ## Optional
 
-Full markdown pages live under `pages/` in https://github.com/MrNewb/docs. Item PNGs are at `https://mrnewb.github.io/docs/images/<item>.png`. When a page and this file disagree, trust the page. Do not cite internal `MrNewb*:Server:` / `:Callback:` identifiers except `MrNewbNameChanger:Server:NameChanged`.
+The page sources are MDX files under `content/docs/` in https://github.com/MrNewb/docs. Item pictures on the site are WebP at `https://mrnewb.github.io/docs/images/<item>.webp`. When a page and this file disagree, trust the page. Do not cite internal `MrNewb*:Server:` / `:Callback:` identifiers except `MrNewbNameChanger:Server:NameChanged`.
