@@ -34,10 +34,6 @@ Part of [Configuration](/mrnewbvehiclekeys/install/configuration). Open `/setupk
 
 With it on, the server console and F8 print plain one-line messages with names, ids and numbers, in the form `[MrNewbVehicleKeys:settings] Sam (id 7) opened the setup panel.` The word after the colon names the area, such as `keys`, `locks`, `engine`, `locksmith`, `theft`, `admin` or `settings`. The `/whatsloaded`, `/debugkeys` and `/debuglistkeys` commands only exist when debug was on at resource start.
 
-## Restart cost
-
-The resource starts in about 0.25 seconds of server time. The blip icons ship as one atlas image (`web/build/blips/atlas.webp` and `atlas.json`), which keeps the number of files every player downloads low.
-
 ## Logging
 
 Key events (grants, shares, locksmith work, admin actions) go to the console in debug mode, fire the `MrNewbVehicleKeys:Log` event, and post to a Discord webhook when this convar is set in `server.cfg`:
