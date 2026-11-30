@@ -381,7 +381,7 @@ Items: `greentint` (tint 1) … `platinumtint` (tint 7), `newbserialfile` (`cons
 
 ## Partners
 
-[Partners](https://mrnewb.github.io/docs/partners). Listed in this order: Jim G (from Liverpool), MRC Scripts, 919DESIGN, Tuff Scripts, Dynyx Scripts, Mustache Scripts, JG Scripts. Creator code `mrnewb` (10% off) where listed: Jim G, 919DESIGN, Dynyx Scripts, JG Scripts. MRC Scripts uses creator code `newb` and links its store (https://mrcscripts.tebex.io/). Mustache Scripts and Tuff Scripts have store/GitHub + Discord, no code on the page. Dynyx store https://www.dynyxscripts.com/ Discord https://discord.gg/uebRatWJDa.
+[Partners](https://mrnewb.github.io/docs/partners). Listed in this order: Jim G (from Liverpool), MRC Scripts, 919DESIGN, Tuff Scripts, Dynyx Scripts, Mustache Scripts, JG Scripts. Creator code `mrnewb` (10% off) where listed: Jim G, 919DESIGN, Dynyx Scripts, JG Scripts. MRC Scripts (Crowley) uses creator code `newb` and links its store (https://mrcscripts.tebex.io/) and Discord (https://discord.com/invite/2GJuasYVf4). Mustache Scripts and Tuff Scripts have store/GitHub + Discord, no code on the page. Dynyx store https://www.dynyxscripts.com/ Discord https://discord.gg/uebRatWJDa.
 
 ## Optional
 
