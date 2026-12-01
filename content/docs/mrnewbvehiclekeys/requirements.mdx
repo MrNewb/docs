@@ -8,6 +8,7 @@ icon: "IconChecklist"
 - ox_lib 3.40.2 or newer, oxmysql
 - [Server artifact and OneSync](/getting-started/download#check-your-artifact)
 - An [inventory Newb_Bridge supports](/newb_bridge/supported#inventory), including `one_inventory`. Start ox_inventory **before** this resource if you use it, or the keyring falls back to the old style and the console will say so
+- If you use ox_inventory, it must be version 2.47.0 or newer. Older versions fail when Vehicle Keys registers its inventory hooks, with `attempt to index a nil value (local 'mt')` in `ox_inventory/modules/hooks/server.lua`. Update ox_inventory, or replace that file with the one from a current release
 
 `fxmanifest.lua` provides `qbx_vehiclekeys` by default. If the real qbx_vehiclekeys (or another resource providing that name) is also started, remove that resource or delete the `provide` line. The other provide lines (`qb-vehiclekeys`, `qs-vehiclekeys`, `Renewed-Vehiclekeys`, `wasabi_carlock`, `mk_vehiclekeys`, `tgiann-hotwire`) are commented out.
 
