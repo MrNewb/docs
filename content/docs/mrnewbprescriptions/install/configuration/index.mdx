@@ -24,10 +24,6 @@ Turn on **Advanced settings** in the left rail of the panel, then press **Export
 
 To load a setup, paste an export into the box and press **Import**. The settings are checked the same way as a normal save, then saved and applied. An import only accepts an export made by Prescriptions. If the export was made by a different version, the panel shows both versions and what will happen (settings the export lacks use this server's defaults, settings this version does not have are dropped), and the button changes to **Import anyway** so you have to confirm.
 
-## Install size
-
-Blip icons ship as one atlas image (`web/build/blips/atlas.webp` and `atlas.json`). The resource starts in about 0.09 seconds of server time.
-
 ## Languages
 
 Text lives in `locales/en.json` and loads through ox_lib. For another language, copy `en.json` to `<code>.json`, translate the values, keep **every** key, and set `setr ox:locale "<code>"` in `server.cfg`. A missing key shows up as raw text on screen. The web panels use the `Ui.*` keys.
