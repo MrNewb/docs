@@ -10,9 +10,9 @@ The first time the panel opens, a short guide checks where the machines stand, w
 
 ## Export and import settings
 
-Turn on **Advanced settings** in the left rail of the panel, then press **Export or import**. **Export** fills the box with every setting as JSON. Press **Copy** and paste it into a support ticket or keep it as a backup. The export starts with the Recycling version, the Newb_Bridge version, and the framework, inventory, target and other providers Newb_Bridge is using, so support can see your setup at a glance. The murder mode Discord webhook is never included.
+Turn on **Advanced settings** in the left rail of the panel, then press **Export or import**. **Export** fills the box with every setting as JSON. Press **Copy** and paste it into a support ticket or keep it as a backup. The export starts with the Recycling version, the Newb_Bridge version, and the framework, inventory, target and other providers Newb_Bridge is using, so support can see your setup at a glance.
 
-To load a setup, paste an export into the box and press **Import**. The settings are checked the same way as a normal save, then saved and applied. An import only accepts an export made by Recycling. If the export was made by a different version, the panel shows both versions and what will happen (settings the export lacks use this server's defaults, settings this version does not have are dropped), and the button changes to **Import anyway** so you have to confirm. A webhook you already saved on this server is kept.
+To load a setup, paste an export into the box and press **Import**. The settings are checked the same way as a normal save, then saved and applied. An import only accepts an export made by Recycling. If the export was made by a different version, the panel shows both versions and what will happen (settings the export lacks use this server's defaults, settings this version does not have are dropped), and the button changes to **Import anyway** so you have to confirm.
 
 ## Defaults
 
@@ -26,7 +26,7 @@ To load a setup, paste an export into the box and press **Import**. The settings
 | Stations | starter spots | Name, type, model, and where it sits |
 | Recipes | starter recipes | Seconds per item, plus weighted outputs with a min and max or a fixed amount |
 
-The distance at which a recycler can be opened is fixed at `4.0`. Prompt style, interact distance, murder mode, models, and debug are set in the panel.
+The distance at which a recycler can be opened is fixed at `4.0`. Prompt style, interact distance, models, and debug are set in the panel.
 
 ## Pages
 
@@ -34,7 +34,6 @@ The distance at which a recycler can be opened is fixed at `4.0`. Prompt style, 
 - **Recycler types** — efficiency, speed, colours, per-type item lists
 - **Recipes** — what each item breaks into
 - **Machine access / sound / models** — prompt style, distances, slots, load radius, sound, model library
-- **Murder mode / loot** — optional, off by default
 - **Debug** — extra output for support
 
 ## Debug
@@ -57,9 +56,5 @@ Each station also has its own interact distance, load radius, input slots, and o
 Pick an item, set seconds per item, and add output rows with a weight and min/max amounts. Scale by condition makes worn items give less. A recipe can be limited to certain types, and a type can have its own outputs. Efficiency scales the amounts. The speed multiplier scales the time.
 
 Players use the target, text prompt, or help text, load input slots, turn it on, wait, then collect. Only the player who loaded an item can take it back out. One player can use a machine at a time.
-
-## Murder mode
-
-Off by default. When it is on, a player can carry another player to a recycler and insert them. The server decides range, duration, damage, tick, cooldown, and the loot table (item, amount, chance, rolls). Leave it off unless your server rules allow it.
 
 Two recycler props ship with the resource: a Rust-inspired one and a semi-industrial, steampunk-style one. You don't need anything else. It is also ready for an extra third-party recycler prop. If another resource streams one, the panel offers it, and if it isn't running the shipped props keep working.

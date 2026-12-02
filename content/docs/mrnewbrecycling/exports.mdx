@@ -18,8 +18,6 @@ exports.MrNewb_Recycling:SetRecyclerRunning(entity, nil)
 | Name | Meaning |
 | --- | --- |
 | `GlobalState.recyclingRunning` | Table keyed by recycler id. A running recycler maps to its finish time (Unix seconds). Idle recyclers are absent |
-| `Player(src).state.recyclerCarrying` | Set on the player carrying someone (murder mode) |
-| `Player(src).state.recyclerInserted` | Set on the player being carried or inserted (murder mode) |
 
 ```lua
 local running = GlobalState.recyclingRunning or {}
